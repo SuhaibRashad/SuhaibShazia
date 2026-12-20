@@ -10,11 +10,19 @@ const BlobCursor: React.FC = () => {
   const followerPos = useRef({ x: 0, y: 0 });
   
   useEffect(() => {
+    let rafId = 0;
+
     const onMouseMove = (e: MouseEvent) => {
       cursorPos.current = { x: e.clientX, y: e.clientY };
-      // Update main cursor immediately for responsiveness
+      const target = e.target as HTMLElement | null;
+      const overMagicWand = Boolean(target?.closest('[data-magic-wand="true"]'));
+
       if (cursorRef.current) {
         cursorRef.current.style.transform = `translate(${e.clientX}px, ${e.clientY}px) translate(-50%, -50%) rotate(45deg)`;
+        cursorRef.current.style.opacity = overMagicWand ? '0' : '1';
+      }
+      if (followerRef.current) {
+        followerRef.current.style.opacity = overMagicWand ? '0' : '0.8';
       }
     };
 
@@ -32,14 +40,14 @@ const BlobCursor: React.FC = () => {
         followerRef.current.style.transform = `translate(${followerPos.current.x}px, ${followerPos.current.y}px) translate(-50%, -50%)`;
       }
 
-      requestAnimationFrame(loop);
+      rafId = requestAnimationFrame(loop);
     };
 
-    const animationFrame = requestAnimationFrame(loop);
+    rafId = requestAnimationFrame(loop);
 
     return () => {
       window.removeEventListener('mousemove', onMouseMove);
-      cancelAnimationFrame(animationFrame);
+      cancelAnimationFrame(rafId);
     };
   }, []);
 
@@ -69,7 +77,7 @@ const BlobCursor: React.FC = () => {
         {/* Trailing Blob (Gold Glow) - Solid color needed for filter visibility */}
         <div 
           ref={followerRef}
-          className="absolute top-0 left-0 w-24 h-24 bg-gold-400 rounded-full opacity-80"
+          className="absolute top-0 left-0 w-24 h-24 bg-gold-400 rounded-full opacity-80 transition-opacity duration-150"
           style={{ willChange: 'transform' }}
         />
       </div>
@@ -79,7 +87,7 @@ const BlobCursor: React.FC = () => {
         {/* Main Cursor (Deep Green Diamond) */}
         <div 
           ref={cursorRef}
-          className="absolute top-0 left-0 w-6 h-6 bg-deepGreen-900 shadow-xl border-2 border-gold-400"
+          className="absolute top-0 left-0 w-6 h-6 bg-deepGreen-900 shadow-xl border-2 border-gold-400 transition-opacity duration-150"
           style={{ willChange: 'transform' }}
         />
       </div>
