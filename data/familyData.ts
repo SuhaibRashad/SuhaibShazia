@@ -25,6 +25,14 @@ export const familyData: FamilyMember[] = [
   
   // --- BRIDE SIDE ---
 
+  // Bride Paternal Grandparents (Father's Parents)
+  { id: 'b-p-grandpa', name: 'Janab Niyamathullah S.M', relation: 'Grandfather', side: 'bride', role: 'grandparent', details: '(Paternal) Pillar of wisdom and blessings.', initials: 'NS' },
+  { id: 'b-p-grandma', name: 'Mrs. Rehana Fathima', relation: 'Grandmother', side: 'bride', role: 'grandparent', details: '(LATE - Paternal) Forever in our prayers.', initials: 'RF' },
+
+  // Bride Maternal Grandparents (Mother's Parents)
+  { id: 'b-m-grandpa', name: 'Janab Syed Ibrahim', relation: 'Grandfather', side: 'bride', role: 'grandparent', details: '(Maternal) Source of kindness and guidance.', initials: 'SI' },
+  { id: 'b-m-grandma', name: 'Mrs. Haja Begum', relation: 'Grandmother', side: 'bride', role: 'grandparent', details: '(Maternal) Graceful and loving matriarch.', initials: 'HB' },
+
   // Bride Parents
   { id: 'b-father', name: 'Mr. Abdullah', relation: 'Father of Bride', side: 'bride', role: 'parent', details: 'Full of wisdom and kindness.', initials: 'AB' },
   { id: 'b-mother', name: 'Mrs. Siddiqa', relation: 'Mother of Bride', side: 'bride', role: 'parent', details: 'Graceful and loving.', initials: 'SD' },
