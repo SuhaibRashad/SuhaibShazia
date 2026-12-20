@@ -39,4 +39,8 @@ export const familyData: FamilyMember[] = [
   
   // Bride Self
   { id: 'b-self', name: 'Shazia Sulthana', relation: 'Bride', side: 'bride', role: 'self', details: 'The beautiful bride.', initials: 'Z' },
+
+  // Bride Siblings
+  { id: 'b-sib1', name: 'Najeeba', relation: 'Sister of Bride', side: 'bride', role: 'sibling', details: 'Her best friend and confidant.', initials: 'NJ' },
+  { id: 'b-sib2', name: 'Bareera', relation: 'Sister of Bride', side: 'bride', role: 'sibling', details: 'Always brings joy and laughter.', initials: 'BR' },
 ];

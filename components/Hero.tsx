@@ -52,7 +52,7 @@ const Hero: React.FC = () => {
             </div>
 
             <SparklesText 
-                text="Shazia" 
+                text="Shazia Sulthana" 
                 className="font-script text-5xl md:text-7xl lg:text-8xl text-gold-400 leading-tight drop-shadow-lg break-words max-w-full px-2"
             />
         </div>

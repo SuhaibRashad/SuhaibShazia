@@ -69,14 +69,21 @@ const ChatWidget: React.FC = () => {
   };
 
   const fetchAttendanceData = async (filterType: 'colleague' | 'relation') => {
+    if (!GOOGLE_SCRIPT_URL) {
+        return `No ${filterType === 'colleague' ? 'colleagues or friends' : 'relations'} have marked their presence yet. Be the first one!`;
+    }
+
     try {
         const response = await fetch(`${GOOGLE_SCRIPT_URL}?sheet=Sheet3`);
+        if (!response.ok) {
+            return "I couldn't retrieve the guest list at this moment. Please try again shortly.";
+        }
         const result = await response.json();
         const data = Array.isArray(result) ? result : (result.data || []);
         
         // Filter based on type
         const filtered = data.filter((item: any) => {
-            const relation = (item.Relation || '').toLowerCase();
+            const relation = String(item.Relation || '').toLowerCase();
             
             // Explicitly categorize Friends, Office, and Work as Colleagues
             const isColleagueOrFriend = 
@@ -98,6 +105,12 @@ const ChatWidget: React.FC = () => {
                     relation.includes('sister') || 
                     relation.includes('brother') || 
                     relation.includes('parent') || 
+                    relation.includes('father') || 
+                    relation.includes('mother') || 
+                    relation.includes('grandparent') || 
+                    relation.includes('grandfather') || 
+                    relation.includes('grandmother') || 
+                    relation.includes('in-law') || 
                     relation.includes('uncle') || 
                     relation.includes('aunt') ||
                     relation.includes('groom') ||
@@ -113,8 +126,13 @@ const ChatWidget: React.FC = () => {
         let message = `**${filterType === 'colleague' ? '🎓 Colleagues & Friends' : '❤️ Relations & Family'} Attending:**\n\n`;
         
         filtered.forEach((item: any) => {
-            // item.FamilyMembers might be a number (legacy) or comma-separated string (new)
-            const count = item.FamilyMembers ? ` (+${item.FamilyMembers})` : '';
+            // Normalize FamilyMembers (ignore empty or numeric 0 values, collapse newlines)
+            const rawMembers = item.FamilyMembers;
+            const cleanedMembers =
+                rawMembers === null || rawMembers === undefined
+                    ? ''
+                    : String(rawMembers).replace(/\s*\n\s*/g, ', ').replace(/\s+/g, ' ').trim();
+            const count = cleanedMembers && cleanedMembers !== '0' ? ` (+${cleanedMembers})` : '';
             
             const events = [];
             // Check Nikah
@@ -161,7 +179,7 @@ const ChatWidget: React.FC = () => {
     // For text-based queries, we use Gemini
     let query = "";
     switch(action) {
-        case 'transport': query = "What are the bus routes and landmarks for Hajee Sir Ismail Sait Masjid / CMA Mahal (Fraser Town, Bengaluru) and Jawhar Elite AR Tower (Periamet, Chennai)? Use bullet points."; break;
+        case 'transport': query = "Share the venue addresses and Google Maps links for Hajee Sir Ismail Sait Masjid / CMA Mahal (Fraser Town, Bengaluru) and Jawhar Elite AR Tower (Periamet, Chennai). Use bullet points."; break;
         case 'details': query = "Give me the full detailed itinerary and schedule for all events."; break;
     }
     handleSend(query);

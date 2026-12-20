@@ -385,6 +385,7 @@ export const RelationsMap: React.FC<{ onClickMember: (m: FamilyMember) => void }
 
                          <ConnectionPath d="M750 320 C 750 400, 750 400, 750 520" color="#DFC27D" />
                          {hasNode('b-sib1') && <ConnectionPath d="M750 320 C 750 400, 950 400, 950 520" color="#DFC27D" dashed />}
+                         {hasNode('b-sib2') && <ConnectionPath d="M750 320 C 750 400, 850 550, 850 650" color="#DFC27D" dashed />}
 
 
                          {/* THE BLESSED UNION */}
@@ -434,6 +435,7 @@ export const RelationsMap: React.FC<{ onClickMember: (m: FamilyMember) => void }
                          <RenderNode id="g-self" x={300} y={520} label="Groom" scale={1.3} />
 
                          <RenderNode id="b-sib1" x={950} y={520} label="Sister of Bride" scale={0.9} />
+                         <RenderNode id="b-sib2" x={850} y={650} label="Sister of Bride" scale={0.9} />
 
                          <RenderNode id="b-self" x={750} y={520} label="Bride" scale={1.3} />
 

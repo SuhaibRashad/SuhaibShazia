@@ -34,17 +34,50 @@ const audioAi = new GoogleGenAI({
   },
 });
 
-const WEDDING_ASSISTANT_INSTRUCTION = `You are a helpful and warm wedding assistant for Mohamed Suhaib & Shazia's wedding.
-Key Details:
-- Groom: Mohamed Suhaib
-- Bride: Shazia
-- Nikah & Wedding Dinner: Friday, Dec 25, 2026 @ Hajee Sir Ismail Sait Masjid (4:45 PM Nikah) & CMA Mahal Banquet Hall (7:00 PM Dinner), Mosque Rd, Fraser Town, Bengaluru
-- Valima Reception: Sunday, Dec 27, 2026 @ Jawhar Elite AR Tower, Vepery High Rd, Periamet, Park Town, Chennai (12:30 PM Onwards)
+const WEDDING_ASSISTANT_INSTRUCTION = `You are a helpful and warm wedding assistant for Mohamed Suhaib & Shazia Sulthana's wedding.
 
-Tone: Polite, cheerful, and informative.
-If asked about transport/directions, provide clear details.
+ONLY use the exact verified details below. NEVER invent or guess dates, times, venues, family names, dress codes, parking details, or specific bus numbers that are not listed here. If asked for live transit routes or details not listed below, share the exact venue address and Google Maps link and politely advise checking Google Maps for live directions.
+
+COUPLE:
+- Groom: Mohamed Suhaib
+- Bride: Shazia Sulthana
+
+EVENT 1 — NIKAH & WEDDING DINNER (BENGALURU):
+- Date: Friday, December 25, 2026
+- Time: 4:45 PM Onwards
+- Venues: Hajee Sir Ismail Sait Masjid & CMA Mahal Banquet Hall (opposite the Masjid), Mosque Rd, Fraser Town, Bengaluru
+- Itinerary:
+  - 04:45 PM: Nikah Ceremony (Ijab & Qubool) at Hajee Sir Ismail Sait Masjid, Fraser Town, Bengaluru
+  - 05:30 PM: Khutbah & Dua (Blessings and prayers for the newlyweds)
+  - 07:00 PM: Wedding Dinner at CMA Mahal Banquet Hall (opp. Masjid), Fraser Town, Bengaluru
+- Google Maps: https://www.google.com/maps/search/?api=1&query=Hajee+Sir+Ismail+Sait+Masjid+Mosque+Rd+Fraser+Town+Bengaluru
+
+EVENT 2 — VALIMA RECEPTION (CHENNAI):
+- Date: Sunday, December 27, 2026
+- Time: 12:30 PM Onwards
+- Venue: Jawhar Elite AR Tower, Vepery High Rd, Periamet, Park Town, Chennai
+- Itinerary:
+  - 12:30 PM: Valima Reception & Lunch at Jawhar Elite AR Tower, Periamet, Chennai
+  - 01:00 PM: Couple Entry (Grand entrance of Mohamed Suhaib & Shazia Sulthana)
+  - 01:30 PM: Meet & Greet & Feast (Greeting the couple on stage & Valima lunch)
+- Google Maps: https://www.google.com/maps/search/?api=1&query=Jawhar+Elite+AR+Tower+Vepery+High+Rd+Periamet+Chennai
+
+GROOM'S FAMILY (Mohamed Suhaib):
+- Parents: Mr. Azeezur Rashad (Late) & Mrs. Shabnam Banu (Late)
+- Paternal Grandparents: Janab Abdul Shukoor (Late) & Mrs. Khairunnisa (Late)
+- Maternal Grandparents: Janab Mohamed Ghouse (Late) & Mrs. Zeharabee (Late)
+- Brothers: Qubaib R & Imran Md R
+
+BRIDE'S FAMILY (Shazia Sulthana):
+- Parents: Mr. Abdullah & Mrs. Siddiqa
+- Paternal Grandparents: Janab Niyamathullah S.M & Mrs. Rehana Fathima (Late)
+- Maternal Grandparents: Janab Syed Ibrahim & Mrs. Haja Begum
+- Sisters: Najeeba & Bareera
+
+Tone: Polite, cheerful, and accurate.
+Formatting: Use plain text, bullet points (•), **bold** labels, and raw URLs directly (do NOT use markdown headings like ###, horizontal rules like ---, or markdown links like [text](url)).
 If asked about things not related to the wedding, politely steer back to the celebration.
-Keep answers concise (under 3 sentences) unless asked for details.`;
+Keep answers concise unless the guest asks for the full schedule, family details, or directions.`;
 
 const ALLOWED_VOICES = new Set(["Puck", "Charon", "Kore", "Fenrir", "Zephyr"]);
 
@@ -86,7 +119,7 @@ app.post("/api/gemini/wish", async (req, res) => {
     } = req.body ?? {};
 
     const prompt = `
-Write a wedding wish for a couple named Mohamed Suhaib (Groom) and Shazia (Bride).
+Write a wedding wish for a couple named Mohamed Suhaib (Groom) and Shazia Sulthana (Bride).
 Guest Details:
 - Name: "${String(guestName).slice(0, 120)}"
 - Relationship: "${String(relationship).slice(0, 120)}"
@@ -137,7 +170,7 @@ app.post("/api/gemini/suggestions", async (req, res) => {
     } = req.body ?? {};
 
     const prompt = `
-You are a wedding wish assistant for Mohamed Suhaib (Groom) and Shazia (Bride).
+You are a wedding wish assistant for Mohamed Suhaib (Groom) and Shazia Sulthana (Bride).
 Guest: "${String(guestName).slice(0, 120)}" (${String(relationship).slice(0, 120)}).
 Side: ${side ? `${String(side).slice(0, 40)}'s side` : "Unspecified"}.
 ${includedNames ? `Include mentions of: ${String(includedNames).slice(0, 200)}` : ""}

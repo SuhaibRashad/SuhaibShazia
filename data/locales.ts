@@ -168,6 +168,7 @@ export const translations = {
     "detail_b-mother": "Graceful and loving.",
     "detail_b-self": "The beautiful bride.",
     "detail_b-sib1": "Her best friend and confidant.",
+    "detail_b-sib2": "Always brings joy and laughter.",
 
 
     // Attendance Form
@@ -375,6 +376,7 @@ export const translations = {
     "detail_b-mother": "அன்பு மற்றும் கருணை மிக்கவர்.",
     "detail_b-self": "அழகிய மணப்பெண்.",
     "detail_b-sib1": "சிறந்த தோழி மற்றும் நம்பிக்கைக்குரியவர்.",
+    "detail_b-sib2": "எப்போதும் மகிழ்ச்சியையும் சிரிப்பையும் தருபவர்.",
 
     // Attendance Form
     markPresenceTitle: "உங்கள் வருகையால் எங்களை சிறப்பிக்கவும்",
@@ -581,6 +583,7 @@ export const translations = {
     "detail_b-mother": "پروقار اور محبت کرنے والی۔",
     "detail_b-self": "خوبصورت دلہن۔",
     "detail_b-sib1": "بہترین دوست اور رازدار۔",
+    "detail_b-sib2": "ہمیشہ خوشیاں اور مسکراہٹیں بکھیرتی ہیں۔",
 
     // Attendance Form
     markPresenceTitle: "اپنی آمد سے نوازیں",
