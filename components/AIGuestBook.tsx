@@ -1,7 +1,7 @@
 
 import React, { useState, useEffect, useRef } from 'react';
 import { Sparkles } from 'lucide-react';
-import { generateWeddingWish, generateWishAudio, generateWishSuggestions } from '../services/geminiService';
+import { generateWeddingWish, generateWishAudio, generateWishSuggestions, GeneratedAudio } from '../services/geminiService';
 import { WishTone, WishLanguage, WishLength } from '../types';
 import { GOOGLE_SCRIPT_URL } from '../data/constants';
 import { ViewAllModal } from './guestbook/ViewAllModal';
@@ -19,35 +19,6 @@ export interface Wish {
   message: string;
   likes: number;
   timestamp: number;
-}
-
-// Helper to decode base64 to Uint8Array
-function base64ToUint8Array(base64: string) {
-  const binaryString = atob(base64);
-  const len = binaryString.length;
-  const bytes = new Uint8Array(len);
-  for (let i = 0; i < len; i++) {
-    bytes[i] = binaryString.charCodeAt(i);
-  }
-  return bytes;
-}
-
-// Helper to convert PCM Int16 to AudioBuffer
-function createAudioBuffer(ctx: AudioContext, data: Uint8Array, sampleRate: number = 24000): AudioBuffer {
-    // Ensure even byte length for Int16Array to prevent RangeError
-    if (data.length % 2 !== 0) {
-        data = data.slice(0, data.length - 1);
-    }
-    const pcm16 = new Int16Array(data.buffer);
-    const frameCount = pcm16.length;
-    const audioBuffer = ctx.createBuffer(1, frameCount, sampleRate);
-    const channelData = audioBuffer.getChannelData(0);
-    
-    for (let i = 0; i < frameCount; i++) {
-        // Normalize 16-bit integer to float [-1, 1]
-        channelData[i] = pcm16[i] / 32768.0;
-    }
-    return audioBuffer;
 }
 
 // Helper to safely get value from row with multiple possible keys
@@ -91,9 +62,8 @@ const AIGuestBook: React.FC = () => {
   const [activeAudioId, setActiveAudioId] = useState<number | string | null>(null);
   const [loadingAudioId, setLoadingAudioId] = useState<number | string | null>(null);
   
-  const audioContextRef = useRef<AudioContext | null>(null);
-  const sourceNodeRef = useRef<AudioBufferSourceNode | null>(null);
-  const audioCache = useRef<{ [key: string]: string }>({}); // Stores base64 raw string
+  const audioRef = useRef<HTMLAudioElement | null>(null);
+  const audioCache = useRef<{ [key: string]: GeneratedAudio }>({});
 
   // Suggestions State
   const [suggestions, setSuggestions] = useState<string[]>([]);
@@ -102,22 +72,22 @@ const AIGuestBook: React.FC = () => {
   const { t, language } = useLanguage();
   const fontClass = language === 'ta' ? 'font-tamil' : language === 'ur' ? 'font-urdu' : 'font-heading';
 
-  // Cleanup Audio Context on unmount
+  // Cleanup audio element on unmount
   useEffect(() => {
       return () => {
-          if (audioContextRef.current) {
-              audioContextRef.current.close();
+          if (audioRef.current) {
+              audioRef.current.pause();
+              audioRef.current = null;
           }
       };
   }, []);
 
   // --- Audio Logic ---
   const stopAudio = () => {
-    if (sourceNodeRef.current) {
-        try {
-            sourceNodeRef.current.stop();
-        } catch(e) {}
-        sourceNodeRef.current = null;
+    if (audioRef.current) {
+        audioRef.current.pause();
+        audioRef.current.currentTime = 0;
+        audioRef.current = null;
     }
     setActiveAudioId(null);
     setLoadingAudioId(null);
@@ -144,50 +114,39 @@ const AIGuestBook: React.FC = () => {
     setLoadingAudioId(id);
 
     try {
-        let base64Audio = audioCache.current[id];
+        let cachedAudio = audioCache.current[id];
 
-        if (!base64Audio) {
+        if (!cachedAudio) {
             const voice = getVoiceForGuest(name, relationship);
             const generated = await generateWishAudio(text, voice);
             if (generated) {
-                base64Audio = generated;
-                audioCache.current[id] = base64Audio;
+                cachedAudio = generated;
+                audioCache.current[id] = cachedAudio;
             } else {
-                alert("Could not generate audio at this time. Please try again.");
+                setError("Could not generate audio at this time. Please try again.");
                 setLoadingAudioId(null);
                 return;
             }
         }
 
-        // Initialize AudioContext on user gesture if needed
-        if (!audioContextRef.current) {
-            audioContextRef.current = new (window.AudioContext || (window as any).webkitAudioContext)({ sampleRate: 24000 });
-        }
-        
-        const ctx = audioContextRef.current;
-        if (ctx.state === 'suspended') {
-            await ctx.resume();
-        }
-
-        const bytes = base64ToUint8Array(base64Audio);
-        const buffer = createAudioBuffer(ctx, bytes, 24000);
-        
-        const source = ctx.createBufferSource();
-        source.buffer = buffer;
-        source.connect(ctx.destination);
-        
-        source.onended = () => {
+        const audio = new Audio(`data:${cachedAudio.mimeType};base64,${cachedAudio.data}`);
+        audio.onended = () => {
             setActiveAudioId(null);
-            sourceNodeRef.current = null;
+            audioRef.current = null;
         };
-        
-        sourceNodeRef.current = source;
-        source.start();
+        audio.onerror = () => {
+            setActiveAudioId(null);
+            audioRef.current = null;
+            setError("Audio playback failed.");
+        };
+
+        audioRef.current = audio;
+        await audio.play();
         setActiveAudioId(id);
 
     } catch (error) {
         console.error("Playback failed", error);
-        alert("Audio playback failed.");
+        setError("Audio playback failed.");
     } finally {
         setLoadingAudioId(null);
     }
