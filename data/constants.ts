@@ -1,13 +1,13 @@
 
 export const CONFIG = {
   APP: {
-    PRODUCTION_URL: "https://qa-weds.vercel.app",
+    PRODUCTION_URL: "https://suhaib-weds-shazia.vercel.app/",
     GOOGLE_SCRIPT_URL: "https://script.google.com/macros/s/AKfycbzVw3GQ-DiAoUCLlAJh2m-1LY6R5KwFuifnP4sRDGjPsOdES_9cSP72ayNDGzAp46YI/exec",
   },
   SPOTIFY: {
     CLIENT_ID: "fd30f258258d4888b985fab93a1d26a3",
     CLIENT_SECRET: "2e6b647807bb4902ab6b560cbfc2c44f",
-    BACKGROUND_TRACK_ID: "5dc8f27758f34358",
+    BACKGROUND_TRACK_ID: "4y5bvROuBDPr5fuwXbIBZR",
   },
   IMAGES: {
     HERO_BACKGROUND: "https://afsongroup.in/wp-content/uploads/2022/12/398A6324-1536x1024.jpg",

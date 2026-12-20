@@ -57,6 +57,10 @@ const WelcomeModal: React.FC = () => {
 
   const selectLanguage = (lang: Language) => {
     setLanguage(lang);
+
+    // Trigger Spotify iFrame EmbedController.play() directly inside this click gesture
+    window.__weddingMusicRequested = true;
+    window.dispatchEvent(new Event('wedding:play-music'));
     
     try {
         // Optional: Update URL without reload to persist sharing link if they copy it now

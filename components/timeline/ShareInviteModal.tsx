@@ -43,7 +43,7 @@ export const ShareInviteModal: React.FC<{ isOpen: boolean; onClose: () => void }
             if (selectedLang !== 'en') params.set('lang', selectedLang);
             
             const queryString = params.toString();
-            setGeneratedLink(`${baseUrl}/?${queryString}`);
+            setGeneratedLink(queryString ? `${baseUrl}/?${queryString}` : baseUrl);
         }
     }, [name, inviteType, selectedLang]);
 
@@ -54,14 +54,14 @@ export const ShareInviteModal: React.FC<{ isOpen: boolean; onClose: () => void }
     };
 
     const handleShareWhatsapp = () => {
-        const guestGreeting = name ? `Assalamu Alaikum ${name},` : "Assalamu Alaikum,";
+        const guestGreeting = name.trim() ? `Assalamu Alaikum ${name.trim()},` : "Assalamu Alaikum,";
         const currentInviter = inviterName.trim() || "Suhaib & Shazia";
         
         let msgBody = `"In the name of Allah, the Most Gracious, the Most Merciful"
 
 With hearts full of joy and gratitude, we invite you to celebrate the wedding of:
 
-✨ Suhaib & Shazia ✨
+*Suhaib & Shazia*
 
 Please honor us with your presence and prayers.`;
 
@@ -75,7 +75,7 @@ ${msgBody}
 Warm Regards,
 *${currentInviter}*
 
-💌 View your personalized invitation here:
+View your personalized invitation here:
 ${generatedLink}`;
         
         window.open(`https://wa.me/?text=${encodeURIComponent(message)}`, '_blank');

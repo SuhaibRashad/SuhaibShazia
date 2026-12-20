@@ -2,7 +2,8 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { MessageCircle, Send, Minimize2, Bus, Info, Briefcase, HeartHandshake, Sparkles, Loader2, Users } from 'lucide-react';
 import { getWeddingBotResponse } from '../services/geminiService';
-import { GOOGLE_SCRIPT_URL } from '../data/constants';
+import { CONFIG, GOOGLE_SCRIPT_URL } from '../data/constants';
+import { EVENT_ITINERARIES } from '../data/eventData';
 import { useLanguage } from '../contexts/LanguageContext';
 
 interface Message {
@@ -160,8 +161,15 @@ const ChatWidget: React.FC = () => {
     }
   };
 
+  const formatItineraryLines = (key: string) => {
+    const items = EVENT_ITINERARIES[key] || [];
+    return items
+      .map((item) => `• **${item.time}** — ${item.activity}${item.description ? ` (${item.description})` : ''}`)
+      .join('\n');
+  };
+
   const handleQuickAction = async (action: string) => {
-    // For list-based data, we handle it locally without calling Gemini
+    // Handle list and verified event data locally for instant, accurate responses
     if (action === 'colleagues' || action === 'relations') {
         const label = action === 'colleagues' ? "Show me the colleagues & friends attending." : "Who are the relations attending?";
         
@@ -176,44 +184,125 @@ const ChatWidget: React.FC = () => {
         return;
     }
 
-    // For text-based queries, we use Gemini
-    let query = "";
-    switch(action) {
-        case 'transport': query = "Share the venue addresses and Google Maps links for Hajee Sir Ismail Sait Masjid / CMA Mahal (Fraser Town, Bengaluru) and Jawhar Elite AR Tower (Periamet, Chennai). Use bullet points."; break;
-        case 'details': query = "Give me the full detailed itinerary and schedule for all events."; break;
+    if (action === 'transport') {
+        const { NIKAH, VALIMA } = CONFIG.LOCATIONS;
+        const transportMessage = [
+            `**Venue Locations & Directions:**`,
+            ``,
+            `• **Nikah & Wedding Dinner (${NIKAH.CITY})**`,
+            `${NIKAH.HALL_NAME}`,
+            `CMA Mahal Banquet Hall is located directly opposite the Masjid.`,
+            `Google Maps: ${NIKAH.MAP_URL}`,
+            ``,
+            `• **Valima Reception (${VALIMA.CITY})**`,
+            `${VALIMA.HALL_NAME}`,
+            `Google Maps: ${VALIMA.MAP_URL}`
+        ].join('\n');
+
+        setMessages(prev => [
+            ...prev,
+            { id: Date.now(), role: 'user', text: "Where are the venues and directions?" },
+            { id: Date.now() + 1, role: 'model', text: transportMessage }
+        ]);
+        return;
     }
-    handleSend(query);
+
+    if (action === 'details') {
+        const { NIKAH, VALIMA } = CONFIG.LOCATIONS;
+        const detailsMessage = [
+            `**Wedding Schedule & Details:**`,
+            ``,
+            `**1. Nikah & Wedding Dinner**`,
+            `• Date: **Friday, December 25, 2026**`,
+            `• Time: **4:45 PM Onwards**`,
+            `• Venue: ${NIKAH.HALL_NAME}`,
+            formatItineraryLines("Marriage Ceremony (Nikah)"),
+            `Map: ${NIKAH.MAP_URL}`,
+            ``,
+            `**2. Valima Reception**`,
+            `• Date: **Sunday, December 27, 2026**`,
+            `• Time: **12:30 PM Onwards**`,
+            `• Venue: ${VALIMA.HALL_NAME}`,
+            formatItineraryLines("Valima Reception"),
+            `Map: ${VALIMA.MAP_URL}`
+        ].join('\n');
+
+        setMessages(prev => [
+            ...prev,
+            { id: Date.now(), role: 'user', text: "Give me the full event details and schedule." },
+            { id: Date.now() + 1, role: 'model', text: detailsMessage }
+        ]);
+        return;
+    }
   };
 
-  // Helper to render text with links and bold formatting
+  // Helper to render text with links and bold formatting (safe against stateful /g regex bugs)
   const renderText = (text: string) => {
-    // 1. Split by bold markers (**text**)
-    const boldParts = text.split(/(\*\*.*?\*\*)/g);
-    
-    return boldParts.map((part, i) => {
-        if (part.startsWith('**') && part.endsWith('**')) {
-            // Remove markers and render bold
-            return <strong key={i} className="font-bold text-gold-400">{part.slice(2, -2)}</strong>;
+    const normalized = text
+        .replace(/^-{3,}\s*$/gm, '')
+        .replace(/^#{1,6}\s+(.*)$/gm, '**$1**')
+        .replace(/\n{3,}/g, '\n\n')
+        .trim();
+
+    const tokenRegex = /\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)|\*\*([^*\n]+)\*\*|(https?:\/\/[^\s]+)/g;
+    const nodes: React.ReactNode[] = [];
+    let lastIndex = 0;
+    let key = 0;
+
+    for (const match of normalized.matchAll(tokenRegex)) {
+        const start = match.index ?? 0;
+        if (start > lastIndex) {
+            nodes.push(normalized.slice(lastIndex, start));
         }
-        
-        // 2. Split remaining text by URLs
-        const urlRegex = /(https?:\/\/[^\s]+)/g;
-        const urlParts = part.split(urlRegex);
-        
-        return (
-            <span key={i}>
-                {urlParts.map((subPart, j) => 
-                    urlRegex.test(subPart) ? (
-                        <a key={j} href={subPart} target="_blank" rel="noopener noreferrer" className="text-gold-400 underline hover:text-white break-all">
-                            {subPart}
-                        </a>
-                    ) : (
-                        subPart
-                    )
-                )}
-            </span>
-        );
-    });
+
+        if (match[1] && match[2]) {
+            // Markdown link: [label](url)
+            nodes.push(
+                <a
+                    key={key++}
+                    href={match[2]}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-gold-400 underline hover:text-white break-all"
+                >
+                    {match[1]}
+                </a>
+            );
+        } else if (match[3]) {
+            // Bold text: **text**
+            nodes.push(
+                <strong key={key++} className="font-bold text-gold-400">
+                    {match[3]}
+                </strong>
+            );
+        } else if (match[4]) {
+            // Raw URL: strip trailing punctuation so href stays clean
+            const rawUrl = match[4];
+            const cleanedUrl = rawUrl.replace(/[),.;:!?]+$/, '');
+            const trailing = rawUrl.slice(cleanedUrl.length);
+            nodes.push(
+                <React.Fragment key={key++}>
+                    <a
+                        href={cleanedUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-gold-400 underline hover:text-white break-all"
+                    >
+                        {cleanedUrl}
+                    </a>
+                    {trailing}
+                </React.Fragment>
+            );
+        }
+
+        lastIndex = start + match[0].length;
+    }
+
+    if (lastIndex < normalized.length) {
+        nodes.push(normalized.slice(lastIndex));
+    }
+
+    return nodes;
   };
 
   return (
