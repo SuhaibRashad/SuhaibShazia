@@ -1,0 +1,34 @@
+
+import { FamilyMember } from "../types";
+
+export const familyData: FamilyMember[] = [
+  // --- GROOM SIDE ---
+  
+  // Groom Paternal Grandparents (Father's Parents)
+  { id: 'g-p-grandpa', name: 'Janab Abdul Shukoor', relation: 'Grandfather', side: 'groom', role: 'grandparent', details: '(LATE - Paternal ) Remembered with love.', initials: 'AS' },
+  { id: 'g-p-grandma', name: 'Mrs. Khairunnisa', relation: 'Grandmother', side: 'groom', role: 'grandparent', details: '(LATE - Paternal ) Matriarch of the family.', initials: 'KA' },
+
+  // Groom Maternal Grandparents (Mother's Parents)
+  { id: 'g-m-grandpa', name: 'Janab Mohamed Ghouse', relation: 'Grandfather', side: 'groom', role: 'grandparent', details: '(LATE - Maternal )Always in our prayers.', initials: 'MG' },
+  { id: 'g-m-grandma', name: 'Mrs. Zeharabee', relation: 'Grandmother', side: 'groom', role: 'grandparent', details: '(LATE - Maternal )Source of wisdom.', initials: 'ZB' },
+
+  // Groom Parents
+  { id: 'g-father', name: 'Mr. Azeezur Rashad', relation: 'Father of Groom', side: 'groom', role: 'parent', details: '(LATE) A pillar of strength and guidance.', initials: 'AR' },
+  { id: 'g-mother', name: 'Mrs. Shabnam Banu', relation: 'Mother of Groom', side: 'groom', role: 'parent', details: '(LATE) The heart of the family.', initials: 'RSB' },
+  
+  // Groom Self
+  { id: 'g-self', name: 'Mohamed Suhaib', relation: 'Groom', side: 'groom', role: 'self', details: 'The man of the hour.', initials: 'MS' },
+  
+  // Groom Siblings
+  { id: 'g-sib1', name: 'Qubaib R', relation: 'Brother of Groom', side: 'groom', role: 'sibling', details: 'Always there to support.', initials: 'QR' },
+  { id: 'g-sib2', name: 'Imran Md R', relation: 'Brother of Groom', side: 'groom', role: 'sibling', details: 'Entertainer & Joy', initials: 'MIR' },
+  
+  // --- BRIDE SIDE ---
+
+  // Bride Parents
+  { id: 'b-father', name: 'Mr. Abdullah', relation: 'Father of Bride', side: 'bride', role: 'parent', details: 'Full of wisdom and kindness.', initials: 'AB' },
+  { id: 'b-mother', name: 'Mrs. Siddiqa', relation: 'Mother of Bride', side: 'bride', role: 'parent', details: 'Graceful and loving.', initials: 'SD' },
+  
+  // Bride Self
+  { id: 'b-self', name: 'Shazia', relation: 'Bride', side: 'bride', role: 'self', details: 'The beautiful bride.', initials: 'SH' },
+];

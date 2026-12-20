@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Suhaib & Shazia</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;800&family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,600;0,800;1,400&family=Lato:wght@300;400;700&family=Noto+Sans+Tamil:wght@400;600;700&family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              gold: {
+                100: '#F9F1D8',
+                200: '#F0DEAA',
+                400: '#D4AF37', // Classic Gold
+                600: '#AA8C2C',
+                800: '#6B581C',
+              },
+              deepGreen: {
+                800: '#1A3C34', // Emerald/Forest
+                900: '#0F2621',
+              },
+              cream: '#FAF9F6',
+            },
+            fontFamily: {
+              script: ['"Great Vibes"', 'cursive'],
+              heading: ['"Cinzel"', 'serif'],
+              serif: ['"Playfair Display"', 'serif'],
+              body: ['"Lato"', 'sans-serif'],
+              tamil: ['"Noto Sans Tamil"', 'sans-serif'],
+              urdu: ['"Noto Nastaliq Urdu"', 'serif'],
+            },
+            animation: {
+              'fade-in': 'fadeIn 0.5s ease-out forwards',
+              'fade-in-up': 'fadeInUp 1s ease-out forwards',
+              'zoom-in': 'zoomIn 0.6s ease-out forwards',
+              'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+              'shimmer': 'shimmer 3s linear infinite',
+              'pulse-gold': 'pulseGold 2s ease-in-out infinite',
+              'sparkle': 'sparkle 1.5s linear infinite',
+              'spin-slow': 'spin 8s linear infinite',
+              'marquee': 'marquee 40s linear infinite',
+              'bounce-slow': 'bounce 3s infinite',
+            },
+            keyframes: {
+              fadeIn: {
+                '0%': { opacity: '0' },
+                '100%': { opacity: '1' },
+              },
+              fadeInUp: {
+                '0%': { opacity: '0', transform: 'translateY(20px)' },
+                '100%': { opacity: '1', transform: 'translateY(0)' },
+              },
+              zoomIn: {
+                '0%': { opacity: '0', transform: 'scale(0.95)' },
+                '100%': { opacity: '1', transform: 'scale(1)' },
+              },
+              shimmer: {
+                '0%': { backgroundPosition: '200% center' },
+                '100%': { backgroundPosition: '-200% center' },
+              },
+              pulseGold: {
+                '0%, 100%': { textShadow: '0 0 10px #D4AF37, 0 0 20px #D4AF37' },
+                '50%': { textShadow: '0 0 20px #D4AF37, 0 0 30px #AA8C2C' },
+              },
+              sparkle: {
+                "0%, 100%": { opacity: "0", transform: "scale(0) rotate(0deg)" },
+                "50%": { opacity: "1", transform: "scale(1) rotate(180deg)" },
+              },
+              marquee: {
+                '0%': { transform: 'translateX(0)' },
+                '100%': { transform: 'translateX(-50%)' },
+              },
+            }
+          },
+        },
+      }
+    </script>
+    
+    <!-- Confetti Library -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+
+    <style>
+        /* Custom scrollbar for elegance - Desktop only */
+        @media (min-width: 768px) {
+            ::-webkit-scrollbar {
+                width: 8px;
+            }
+            ::-webkit-scrollbar-track {
+                background: #FAF9F6;
+            }
+            ::-webkit-scrollbar-thumb {
+                background: #D4AF37;
+                border-radius: 4px;
+            }
+        }
+
+        /* Hide scrollbar on mobile devices */
+        @media (max-width: 767px) {
+            ::-webkit-scrollbar {
+                display: none;
+            }
+            html, body {
+                scrollbar-width: none; /* Firefox */
+                -ms-overflow-style: none; /* IE and Edge */
+            }
+        }
+
+        body {
+            background-color: #FAF9F6;
+            color: #1A3C34;
+        }
+        
+        /* Language Specific Typography Adjustments */
+        .font-urdu {
+            line-height: 2.2 !important; /* Increased for Nastaliq clarity */
+            letter-spacing: 0 !important;
+            font-size: 0.9em; 
+            padding-top: 5px;
+            padding-bottom: 5px;
+        }
+
+        .font-tamil {
+            line-height: 1.6 !important;
+            letter-spacing: 0 !important;
+            font-size: 0.85em; /* Scaled down to prevent "huge" look relative to English */
+        }
+
+        /* Disable uppercase transformation for scripts that don't support it */
+        .font-urdu.uppercase, .font-tamil.uppercase {
+            text-transform: none;
+        }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.30.0",
+    "lucide-react": "https://aistudiocdn.com/lucide-react@^0.555.0"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>
