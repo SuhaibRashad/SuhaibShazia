@@ -102,9 +102,9 @@ export const RelationsMap: React.FC<{ onClickMember: (m: FamilyMember) => void }
         const isCouple = member.role === 'self';
         
         // Dynamic Styles
-        const strokeColor = isGroomSide ? '#1A3C34' : '#D4AF37'; 
+        const strokeColor = isGroomSide ? '#4D1426' : '#DFC27D'; 
         const gradientId = isGroomSide ? 'url(#groom-gradient)' : 'url(#bride-gradient)';
-        const textColor = '#1A3C34';
+        const textColor = '#4D1426';
 
         const baseRadius = 35;
         const radius = baseRadius * scale;
@@ -158,7 +158,7 @@ export const RelationsMap: React.FC<{ onClickMember: (m: FamilyMember) => void }
                 {/* Main Node Circle */}
                 <circle 
                     r={radius} 
-                    fill="#FAF9F6" 
+                    fill="#FBF9F5" 
                     stroke={strokeColor} 
                     strokeWidth={2} 
                     className="shadow-md filter drop-shadow-lg"
@@ -200,7 +200,7 @@ export const RelationsMap: React.FC<{ onClickMember: (m: FamilyMember) => void }
                     y={radius + 24} 
                     dy={labelDy}
                     textAnchor="middle" 
-                    fill="#1A3C34" 
+                    fill="#4D1426" 
                     fontSize={labelFontSize} 
                     fontWeight="bold" 
                     fontFamily={fontFamily} 
@@ -212,7 +212,7 @@ export const RelationsMap: React.FC<{ onClickMember: (m: FamilyMember) => void }
         );
     }
 
-    const ConnectionPath = ({ d, color = "#D4AF37", dashed = false, animated = false }: { d: string, color?: string, dashed?: boolean, animated?: boolean }) => (
+    const ConnectionPath = ({ d, color = "#DFC27D", dashed = false, animated = false }: { d: string, color?: string, dashed?: boolean, animated?: boolean }) => (
         <path 
             d={d} 
             stroke={color} 
@@ -236,10 +236,10 @@ export const RelationsMap: React.FC<{ onClickMember: (m: FamilyMember) => void }
     const hoveredDetails = hoveredMember ? (t(('detail_' + hoveredMember.id) as any) || hoveredMember.details) : "";
 
     return (
-        <div ref={containerRef} className="w-full h-full min-h-[500px] bg-[#FAF9F6] relative overflow-hidden flex flex-col" onClick={() => setHoveredNode(null)}>
+        <div ref={containerRef} className="w-full h-full min-h-[500px] bg-[#FBF9F5] relative overflow-hidden flex flex-col" onClick={() => setHoveredNode(null)}>
              {/* Background Pattern */}
              <div className="absolute inset-0 opacity-[0.03] pointer-events-none z-0" 
-                style={{ backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%231A3C34' fill-opacity='1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")` }}
+                style={{ backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%234D1426' fill-opacity='1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")` }}
              ></div>
 
              {/* Zoom Controls - Fixed Bottom Right */}
@@ -314,12 +314,12 @@ export const RelationsMap: React.FC<{ onClickMember: (m: FamilyMember) => void }
                      <svg width="1050" height="850" viewBox="0 0 1050 850" className="w-full h-full drop-shadow-xl select-none">
                          <defs>
                             <linearGradient id="groom-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
-                                <stop offset="0%" stopColor="#1A3C34" />
-                                <stop offset="100%" stopColor="#2C5F52" />
+                                <stop offset="0%" stopColor="#4D1426" />
+                                <stop offset="100%" stopColor="#6B1E36" />
                             </linearGradient>
                             <linearGradient id="bride-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
-                                <stop offset="0%" stopColor="#D4AF37" />
-                                <stop offset="100%" stopColor="#F0DEAA" />
+                                <stop offset="0%" stopColor="#DFC27D" />
+                                <stop offset="100%" stopColor="#F2E4C1" />
                             </linearGradient>
                             <filter id="drop-shadow" x="-20%" y="-20%" width="140%" height="140%">
                                 <feGaussianBlur in="SourceAlpha" stdDeviation="2"/>
@@ -333,8 +333,8 @@ export const RelationsMap: React.FC<{ onClickMember: (m: FamilyMember) => void }
                                 </feMerge>
                             </filter>
                             <radialGradient id="gold-glow">
-                                <stop offset="0%" stopColor="#D4AF37" stopOpacity="0.8" />
-                                <stop offset="100%" stopColor="#D4AF37" stopOpacity="0" />
+                                <stop offset="0%" stopColor="#DFC27D" stopOpacity="0.8" />
+                                <stop offset="100%" stopColor="#DFC27D" stopOpacity="0" />
                             </radialGradient>
                          </defs>
 
@@ -343,48 +343,48 @@ export const RelationsMap: React.FC<{ onClickMember: (m: FamilyMember) => void }
                          {/* GROOM SIDE */}
                          {hasNode('g-father') && (
                              <>
-                                {hasNode('g-p-grandpa') && <ConnectionPath d="M150 180 C 150 250, 180 250, 200 320" color="#1A3C34" dashed />}
-                                {hasNode('g-p-grandma') && <ConnectionPath d="M250 180 C 250 250, 220 250, 200 320" color="#1A3C34" dashed />}
+                                {hasNode('g-p-grandpa') && <ConnectionPath d="M150 180 C 150 250, 180 250, 200 320" color="#4D1426" dashed />}
+                                {hasNode('g-p-grandma') && <ConnectionPath d="M250 180 C 250 250, 220 250, 200 320" color="#4D1426" dashed />}
                              </>
                          )}
 
                          {hasNode('g-mother') && (
                              <>
-                                {hasNode('g-m-grandpa') && <ConnectionPath d="M350 180 C 350 250, 380 250, 400 320" color="#1A3C34" dashed />}
-                                {hasNode('g-m-grandma') && <ConnectionPath d="M450 180 C 450 250, 420 250, 400 320" color="#1A3C34" dashed />}
+                                {hasNode('g-m-grandpa') && <ConnectionPath d="M350 180 C 350 250, 380 250, 400 320" color="#4D1426" dashed />}
+                                {hasNode('g-m-grandma') && <ConnectionPath d="M450 180 C 450 250, 420 250, 400 320" color="#4D1426" dashed />}
                              </>
                          )}
 
                          {hasNode('g-father') && hasNode('g-mother') && (
-                            <path d="M200 320 L 400 320" stroke="#1A3C34" strokeWidth="1" opacity="0.4" />
+                            <path d="M200 320 L 400 320" stroke="#4D1426" strokeWidth="1" opacity="0.4" />
                          )}
                          
-                         <ConnectionPath d="M300 320 C 300 400, 300 400, 300 520" color="#1A3C34" />
-                         <ConnectionPath d="M300 320 C 300 400, 100 400, 100 520" color="#1A3C34" dashed />
-                         <ConnectionPath d="M300 320 C 300 400, 200 550, 200 650" color="#1A3C34" dashed />
+                         <ConnectionPath d="M300 320 C 300 400, 300 400, 300 520" color="#4D1426" />
+                         <ConnectionPath d="M300 320 C 300 400, 100 400, 100 520" color="#4D1426" dashed />
+                         <ConnectionPath d="M300 320 C 300 400, 200 550, 200 650" color="#4D1426" dashed />
 
 
                          {/* BRIDE SIDE */}
                          {hasNode('b-father') && (
                              <>
-                                {hasNode('b-p-grandpa') && <ConnectionPath d="M600 180 C 600 250, 630 250, 650 320" color="#D4AF37" dashed />}
-                                {hasNode('b-p-grandma') && <ConnectionPath d="M700 180 C 700 250, 670 250, 650 320" color="#D4AF37" dashed />}
+                                {hasNode('b-p-grandpa') && <ConnectionPath d="M600 180 C 600 250, 630 250, 650 320" color="#DFC27D" dashed />}
+                                {hasNode('b-p-grandma') && <ConnectionPath d="M700 180 C 700 250, 670 250, 650 320" color="#DFC27D" dashed />}
                              </>
                          )}
 
                          {hasNode('b-mother') && (
                              <>
-                                {hasNode('b-m-grandpa') && <ConnectionPath d="M800 180 C 800 250, 830 250, 850 320" color="#D4AF37" dashed />}
-                                {hasNode('b-m-grandma') && <ConnectionPath d="M900 180 C 900 250, 870 250, 850 320" color="#D4AF37" dashed />}
+                                {hasNode('b-m-grandpa') && <ConnectionPath d="M800 180 C 800 250, 830 250, 850 320" color="#DFC27D" dashed />}
+                                {hasNode('b-m-grandma') && <ConnectionPath d="M900 180 C 900 250, 870 250, 850 320" color="#DFC27D" dashed />}
                              </>
                          )}
 
                          {hasNode('b-father') && hasNode('b-mother') && (
-                             <path d="M650 320 L 850 320" stroke="#D4AF37" strokeWidth="1" opacity="0.4" />
+                             <path d="M650 320 L 850 320" stroke="#DFC27D" strokeWidth="1" opacity="0.4" />
                          )}
 
-                         <ConnectionPath d="M750 320 C 750 400, 750 400, 750 520" color="#D4AF37" />
-                         {hasNode('b-sib1') && <ConnectionPath d="M750 320 C 750 400, 950 400, 950 520" color="#D4AF37" dashed />}
+                         <ConnectionPath d="M750 320 C 750 400, 750 400, 750 520" color="#DFC27D" />
+                         {hasNode('b-sib1') && <ConnectionPath d="M750 320 C 750 400, 950 400, 950 520" color="#DFC27D" dashed />}
 
 
                          {/* THE BLESSED UNION */}
@@ -401,7 +401,7 @@ export const RelationsMap: React.FC<{ onClickMember: (m: FamilyMember) => void }
                             <Heart className="w-full h-full text-gold-400 fill-gold-400 animate-pulse-slow" />
                          </foreignObject>
                          
-                         <text x="525" y="625" textAnchor="middle" fill="#AA8C2C" fontSize="12" fontStyle="italic" fontWeight="bold" fontFamily={fontFamily} letterSpacing="1px">
+                         <text x="525" y="625" textAnchor="middle" fill="#B3934B" fontSize="12" fontStyle="italic" fontWeight="bold" fontFamily={fontFamily} letterSpacing="1px">
                             {t('blessedUnion')}
                          </text>
 
@@ -438,9 +438,9 @@ export const RelationsMap: React.FC<{ onClickMember: (m: FamilyMember) => void }
                          <RenderNode id="b-self" x={750} y={520} label="Bride" scale={1.3} />
 
                          {/* Decorative Corner Flourish */}
-                         <path d="M50 800 Q 100 750 150 800" stroke="#D4AF37" strokeWidth="1" fill="none" opacity="0.2" />
-                         <path d="M50 800 Q 70 720 120 750" stroke="#D4AF37" strokeWidth="1" fill="none" opacity="0.1" />
-                         <path d="M950 100 Q 900 150 850 100" stroke="#1A3C34" strokeWidth="1" fill="none" opacity="0.2" />
+                         <path d="M50 800 Q 100 750 150 800" stroke="#DFC27D" strokeWidth="1" fill="none" opacity="0.2" />
+                         <path d="M50 800 Q 70 720 120 750" stroke="#DFC27D" strokeWidth="1" fill="none" opacity="0.1" />
+                         <path d="M950 100 Q 900 150 850 100" stroke="#4D1426" strokeWidth="1" fill="none" opacity="0.2" />
 
                      </svg>
                  </div>

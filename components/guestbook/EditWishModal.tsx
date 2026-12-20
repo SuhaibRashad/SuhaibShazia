@@ -37,7 +37,7 @@ export const EditWishModal: React.FC<EditWishModalProps> = ({
         <div className="fixed inset-0 z-[200] flex items-center justify-center p-4">
             <div className="absolute inset-0 bg-deepGreen-900/95 backdrop-blur-md" onClick={onClose} />
             
-            <div className="relative w-full max-w-2xl bg-[#FAF9F6] rounded-3xl shadow-2xl overflow-hidden animate-fade-in-up border border-gold-400/30 flex flex-col max-h-[90vh]">
+            <div className="relative w-full max-w-2xl bg-[#FBF9F5] rounded-3xl shadow-2xl overflow-hidden animate-fade-in-up border border-gold-400/30 flex flex-col max-h-[90vh]">
                 {/* Header mimicking a letter header */}
                 <div className="bg-gold-50 p-6 border-b border-gold-400/20 flex justify-between items-center shrink-0">
                     <div className="flex items-center gap-3">

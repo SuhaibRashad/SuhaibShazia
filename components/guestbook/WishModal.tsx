@@ -52,7 +52,7 @@ export const WishModal: React.FC<{
 
                 {/* Profile Header */}
                 <div className="flex flex-col items-center text-center relative z-10">
-                     <div className={`w-20 h-20 rounded-full bg-gradient-to-br ${getGradient(wish.name)} flex items-center justify-center text-white font-heading font-bold text-3xl shadow-[0_0_20px_rgba(212,175,55,0.3)] border-4 border-deepGreen-900 ring-1 ring-gold-400 mb-4`}>
+                     <div className={`w-20 h-20 rounded-full bg-gradient-to-br ${getGradient(wish.name)} flex items-center justify-center text-white font-heading font-bold text-3xl shadow-[0_0_20px_rgba(223,194,125,0.3)] border-4 border-deepGreen-900 ring-1 ring-gold-400 mb-4`}>
                         {wish.name.charAt(0).toUpperCase()}
                     </div>
                     <h3 className={`${fontClass} text-2xl md:text-3xl text-gold-100 mb-1`}>{wish.name}</h3>
@@ -85,7 +85,7 @@ export const WishModal: React.FC<{
                         className={`
                             flex items-center gap-2 px-6 py-3 rounded-full transition border font-mono text-xs uppercase tracking-wider
                             ${isPlaying 
-                                ? 'bg-gold-400 text-deepGreen-900 border-gold-400 hover:bg-gold-300 shadow-[0_0_15px_rgba(212,175,55,0.4)]' 
+                                ? 'bg-gold-400 text-deepGreen-900 border-gold-400 hover:bg-gold-300 shadow-[0_0_15px_rgba(223,194,125,0.4)]' 
                                 : 'bg-white/5 text-gold-100 border-gold-400/30 hover:bg-gold-400/10 hover:border-gold-400'
                             }
                         `}

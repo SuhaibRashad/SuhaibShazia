@@ -89,7 +89,7 @@ const Navigation: React.FC = () => {
         >
           {/* Sliding Active Pill */}
           <div 
-              className="absolute top-2 h-10 md:h-12 bg-gold-400 rounded-full transition-all duration-500 cubic-bezier(0.4, 0, 0.2, 1) shadow-[0_0_15px_rgba(212,175,55,0.5)]"
+              className="absolute top-2 h-10 md:h-12 bg-gold-400 rounded-full transition-all duration-500 cubic-bezier(0.4, 0, 0.2, 1) shadow-[0_0_15px_rgba(223,194,125,0.5)]"
               style={{ 
                   left: indicatorStyle.left, 
                   width: indicatorStyle.width,

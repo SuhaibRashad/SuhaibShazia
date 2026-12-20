@@ -36,11 +36,13 @@ const MusicRequest: React.FC = () => {
   const [suggestions, setSuggestions] = useState<SpotifyTrack[]>([]);
   const [isSearchingSpotify, setIsSearchingSpotify] = useState(false);
   const [showSuggestions, setShowSuggestions] = useState(false);
+  const [spotifyNotice, setSpotifyNotice] = useState<string | null>(null);
   
   // REFS
   const searchTimeout = useRef<ReturnType<typeof setTimeout> | null>(null);
   const wrapperRef = useRef<HTMLDivElement>(null);
   const isSelectionRef = useRef(false); // Track if update is due to selection
+  const spotifyUnavailableRef = useRef(false);
 
   // --- CONFIGURATION ---
   const SPOTIFY_CLIENT_ID = CONFIG.SPOTIFY.CLIENT_ID;
@@ -54,8 +56,24 @@ const MusicRequest: React.FC = () => {
   };
 
   // --- Spotify API Helpers ---
+  const parseJsonResponse = async (response: Response) => {
+    const contentType = response.headers.get('content-type') || '';
+    const text = await response.text();
+    if (!response.ok) {
+        return { ok: false as const, status: response.status, errorText: text, data: null };
+    }
+    if (!contentType.includes('application/json')) {
+        return { ok: false as const, status: response.status, errorText: text, data: null };
+    }
+    try {
+        return { ok: true as const, status: response.status, errorText: '', data: JSON.parse(text) };
+    } catch {
+        return { ok: false as const, status: response.status, errorText: text, data: null };
+    }
+  };
+
   const getSpotifyToken = async () => {
-    if (!SPOTIFY_CLIENT_ID || !SPOTIFY_CLIENT_SECRET) return null;
+    if (!SPOTIFY_CLIENT_ID || !SPOTIFY_CLIENT_SECRET || spotifyUnavailableRef.current) return null;
     try {
         const response = await fetch('https://accounts.spotify.com/api/token', {
             method: 'POST',
@@ -65,20 +83,29 @@ const MusicRequest: React.FC = () => {
             },
             body: 'grant_type=client_credentials'
         });
-        const data = await response.json();
-        return data.access_token;
+        const parsed = await parseJsonResponse(response);
+        if (!parsed.ok) {
+            if (parsed.status === 401 || parsed.status === 403) {
+                spotifyUnavailableRef.current = true;
+                setSpotifyNotice('Spotify suggestions are currently unavailable. You can still type the song title and paste a link manually.');
+            }
+            return null;
+        }
+        return parsed.data?.access_token || null;
     } catch (e) {
-        console.error("Error fetching Spotify token", e);
+        console.warn("Unable to reach Spotify token endpoint", e);
         return null;
     }
   };
 
   const searchSpotifyTracks = async (query: string) => {
-    if (!query) return;
+    if (!query || spotifyUnavailableRef.current) return;
     setIsSearchingSpotify(true);
     
     const token = await getSpotifyToken();
     if (!token) {
+        setSuggestions([]);
+        setShowSuggestions(false);
         setIsSearchingSpotify(false);
         return;
     }
@@ -87,11 +114,25 @@ const MusicRequest: React.FC = () => {
         const response = await fetch(`https://api.spotify.com/v1/search?q=${encodeURIComponent(query)}&type=track&limit=7`, {
             headers: { 'Authorization': `Bearer ${token}` }
         });
-        const data = await response.json();
-        setSuggestions(data.tracks?.items || []);
+        const parsed = await parseJsonResponse(response);
+        if (!parsed.ok) {
+            setSuggestions([]);
+            setShowSuggestions(false);
+            if (parsed.status === 403 || parsed.errorText.toLowerCase().includes('premium')) {
+                spotifyUnavailableRef.current = true;
+                setSpotifyNotice('Spotify search requires an active Spotify Premium subscription on the app owner account. You can still enter the song title and link manually.');
+            } else {
+                setSpotifyNotice('Spotify suggestions are currently unavailable. You can still enter the song title and link manually.');
+            }
+            return;
+        }
+        setSpotifyNotice(null);
+        setSuggestions(parsed.data?.tracks?.items || []);
         setShowSuggestions(true);
     } catch (e) {
-        console.error("Error searching Spotify", e);
+        console.warn("Unable to search Spotify", e);
+        setSuggestions([]);
+        setShowSuggestions(false);
     } finally {
         setIsSearchingSpotify(false);
     }
@@ -99,8 +140,8 @@ const MusicRequest: React.FC = () => {
 
   // --- Debounced Search Effect ---
   useEffect(() => {
-    // Only search if credentials exist and user is typing in the song name field
-    if (!SPOTIFY_CLIENT_ID || !songName) {
+    // Only search if credentials exist, Spotify is available, and user is typing in the song name field
+    if (!SPOTIFY_CLIENT_ID || !songName || spotifyUnavailableRef.current) {
         setSuggestions([]);
         return;
     }
@@ -154,7 +195,11 @@ const MusicRequest: React.FC = () => {
       }
       try {
         const response = await fetch(GOOGLE_SCRIPT_URL);
-        const data = await response.json();
+        const parsed = await parseJsonResponse(response);
+        if (!parsed.ok || !parsed.data) {
+            return;
+        }
+        const data = parsed.data;
         
         // Handle response structure (Array of objects)
         const rows = Array.isArray(data) ? data : (data.data || []);
@@ -530,6 +575,11 @@ const MusicRequest: React.FC = () => {
                                         Powered by Spotify
                                     </li>
                                 </ul>
+                            )}
+                            {spotifyNotice && (
+                                <p className="mt-1.5 text-xs text-amber-700/80 italic">
+                                    {spotifyNotice}
+                                </p>
                             )}
                         </div>
 

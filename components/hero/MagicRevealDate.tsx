@@ -27,7 +27,7 @@ class Particle {
     this.vy = Math.sin(angle) * speed - 1;
     this.life = 1.0;
     this.size = Math.random() * 3 + 1;
-    const colors = ['#D4AF37', '#F9F1D8', '#FFFFFF', '#F0DEAA'];
+    const colors = ['#DFC27D', '#FAF4E4', '#FFFFFF', '#F2E4C1'];
     this.color = colors[Math.floor(Math.random() * colors.length)];
   }
 
@@ -92,18 +92,18 @@ export const MagicRevealDate: React.FC = () => {
                 coverCtx.save();
                 coverCtx.scale(dpr, dpr);
                 const gradient = coverCtx.createLinearGradient(0, 0, width, height);
-                gradient.addColorStop(0, '#AA8C2C');
-                gradient.addColorStop(0.2, '#F0DEAA');
-                gradient.addColorStop(0.4, '#D4AF37');
-                gradient.addColorStop(0.6, '#F9F1D8');
-                gradient.addColorStop(0.8, '#D4AF37');
-                gradient.addColorStop(1, '#AA8C2C');
+                gradient.addColorStop(0, '#B3934B');
+                gradient.addColorStop(0.2, '#F2E4C1');
+                gradient.addColorStop(0.4, '#DFC27D');
+                gradient.addColorStop(0.6, '#FAF4E4');
+                gradient.addColorStop(0.8, '#DFC27D');
+                gradient.addColorStop(1, '#B3934B');
                 
                 coverCtx.fillStyle = gradient;
                 coverCtx.fillRect(0, 0, width, height);
                 
                 for(let i=0; i<500; i++) {
-                    coverCtx.fillStyle = Math.random() > 0.5 ? '#FFF' : '#6B581C';
+                    coverCtx.fillStyle = Math.random() > 0.5 ? '#FFF' : '#755D28';
                     coverCtx.globalAlpha = 0.3;
                     coverCtx.fillRect(Math.random() * width, Math.random() * height, 1, 1);
                 }
@@ -113,7 +113,7 @@ export const MagicRevealDate: React.FC = () => {
                 const fontName = language === 'ur' ? '"Noto Nastaliq Urdu"' : language === 'ta' ? '"Noto Sans Tamil"' : '"Cinzel"';
                 coverCtx.font = `bold 16px ${fontName}, serif`;
                 
-                coverCtx.fillStyle = '#1A3C34';
+                coverCtx.fillStyle = '#2D0915';
                 coverCtx.textAlign = 'center';
                 coverCtx.textBaseline = 'middle';
                 coverCtx.shadowColor = 'rgba(255,255,255,0.5)';

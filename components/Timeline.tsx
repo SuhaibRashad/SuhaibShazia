@@ -137,7 +137,7 @@ const Timeline: React.FC = () => {
             {/* Dot Grid Background */}
              <div className="absolute inset-0 z-0 opacity-20" 
                 style={{
-                    backgroundImage: `radial-gradient(#D4AF37 1.5px, transparent 1.5px)`,
+                    backgroundImage: `radial-gradient(#DFC27D 1.5px, transparent 1.5px)`,
                     backgroundSize: '30px 30px'
                 }}
              />

@@ -186,7 +186,7 @@ export const WishGenerator: React.FC<WishGeneratorProps> = ({
                         <button 
                             onClick={onGenerate}
                             disabled={isGenerating || loadingSuggestions}
-                            className={`flex-[2] bg-gradient-to-r from-gold-400 to-gold-600 text-deepGreen-900 py-3 rounded-lg font-bold hover:shadow-[0_0_20px_rgba(212,175,55,0.4)] transition transform active:scale-95 flex items-center justify-center gap-2 text-sm md:text-base ${fontClass} disabled:opacity-50 min-h-[50px]`}
+                            className={`flex-[2] bg-gradient-to-r from-gold-400 to-gold-600 text-deepGreen-900 py-3 rounded-lg font-bold hover:shadow-[0_0_20px_rgba(223,194,125,0.4)] transition transform active:scale-95 flex items-center justify-center gap-2 text-sm md:text-base ${fontClass} disabled:opacity-50 min-h-[50px]`}
                         >
                             {isGenerating ? (
                                 <>
