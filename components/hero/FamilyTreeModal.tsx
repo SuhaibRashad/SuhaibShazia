@@ -71,10 +71,10 @@ export const RelationsMap: React.FC<{ onClickMember: (m: FamilyMember) => void }
     useEffect(() => {
         const handleResize = () => {
             const containerWidth = containerRef.current?.offsetWidth || window.innerWidth;
-            // The SVG map is approx 1050px wide. We want to fit it with some padding.
-            const fitScale = (containerWidth - 20) / 1050; 
-            // Clamp scale between 0.35 and 1
-            const initialZoom = Math.min(Math.max(fitScale, 0.35), 1);
+            // The SVG map is approx 1190px wide. We want to fit it with some padding.
+            const fitScale = (containerWidth - 20) / 1190; 
+            // Clamp scale between 0.3 and 1
+            const initialZoom = Math.min(Math.max(fitScale, 0.3), 1);
             setZoom(initialZoom);
         };
 
@@ -89,8 +89,8 @@ export const RelationsMap: React.FC<{ onClickMember: (m: FamilyMember) => void }
     const handleZoomOut = () => setZoom(prev => Math.max(prev - 0.2, 0.3)); 
     const handleReset = () => {
         const containerWidth = containerRef.current?.offsetWidth || window.innerWidth;
-        const fitScale = (containerWidth - 20) / 1050;
-        setZoom(Math.min(Math.max(fitScale, 0.35), 1));
+        const fitScale = (containerWidth - 20) / 1190;
+        setZoom(Math.min(Math.max(fitScale, 0.3), 1));
     };
 
     const RenderNode = ({ id, x, y, label, scale = 1 }: { id: string, x: number, y: number, label: string, scale?: number }) => {
@@ -303,15 +303,15 @@ export const RelationsMap: React.FC<{ onClickMember: (m: FamilyMember) => void }
                     style={{ 
                         transform: `scale(${zoom})`, 
                         transformOrigin: 'center center', 
-                        width: '1050px', 
-                        height: '850px',
-                        minWidth: '1050px', 
-                        minHeight: '850px',
+                        width: '1190px', 
+                        height: '860px',
+                        minWidth: '1190px', 
+                        minHeight: '860px',
                     }}
                     className="transition-transform duration-300 ease-out flex-shrink-0"
                 >
 
-                     <svg width="1050" height="850" viewBox="0 0 1050 850" className="w-full h-full drop-shadow-xl select-none">
+                     <svg width="1190" height="860" viewBox="-120 0 1190 860" className="w-full h-full drop-shadow-xl select-none">
                          <defs>
                             <linearGradient id="groom-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
                                 <stop offset="0%" stopColor="#4D1426" />
@@ -360,8 +360,21 @@ export const RelationsMap: React.FC<{ onClickMember: (m: FamilyMember) => void }
                          )}
                          
                          <ConnectionPath d="M300 320 C 300 400, 300 400, 300 520" color="#4D1426" />
-                         <ConnectionPath d="M300 320 C 300 400, 100 400, 100 520" color="#4D1426" dashed />
-                         <ConnectionPath d="M300 320 C 300 400, 200 550, 200 650" color="#4D1426" dashed />
+                         {hasNode('g-sib1') && <ConnectionPath d="M300 320 C 300 400, 115 400, 115 520" color="#4D1426" dashed />}
+                         {hasNode('g-sib2') && <ConnectionPath d="M300 320 C 300 400, 215 550, 215 675" color="#4D1426" dashed />}
+
+                         {/* Qubaib & Anjummunissa Marriage + Baby Ayzal */}
+                         {hasNode('g-sib1') && hasNode('g-sib1-spouse') && (
+                             <>
+                                <ConnectionPath d="M-45 520 L 115 520" color="#DFC27D" />
+                                <foreignObject x="26" y="511" width="18" height="18">
+                                    <Heart className="w-full h-full text-gold-400 fill-gold-400" />
+                                </foreignObject>
+                             </>
+                         )}
+                         {hasNode('g-sib1-child') && (
+                             <ConnectionPath d="M35 529 L 35 675" color="#DFC27D" dashed />
+                         )}
 
 
                          {/* BRIDE SIDE */}
@@ -428,9 +441,11 @@ export const RelationsMap: React.FC<{ onClickMember: (m: FamilyMember) => void }
                          <RenderNode id="b-father" x={650} y={320} label="Father of Bride" />
                          <RenderNode id="b-mother" x={850} y={320} label="Mother of Bride" />
 
-                         {/* LEVEL 3: COUPLE & SIBLINGS */}
-                         <RenderNode id="g-sib1" x={100} y={520} label="Brother of Groom" scale={0.9} />
-                         <RenderNode id="g-sib2" x={200} y={650} label="Brother of Groom" scale={0.9} />
+                         {/* LEVEL 3: COUPLE, SIBLINGS & BROTHER'S FAMILY */}
+                         <RenderNode id="g-sib1-spouse" x={-45} y={520} label="Sister-in-law" scale={0.8} />
+                         <RenderNode id="g-sib1" x={115} y={520} label="Brother of Groom" scale={0.85} />
+                         <RenderNode id="g-sib1-child" x={35} y={675} label="Niece" scale={0.75} />
+                         <RenderNode id="g-sib2" x={215} y={675} label="Brother of Groom" scale={0.85} />
 
                          <RenderNode id="g-self" x={300} y={520} label="Groom" scale={1.3} />
 
@@ -474,10 +489,11 @@ export const FamilyTreeModal = ({ isOpen, onClose }: { isOpen: boolean, onClose:
   const brideFamily = familyData.filter(m => m.side === 'bride');
   
   const renderTree = (members: FamilyMember[]) => {
-    // New Hierarchy: Grandparents -> Parents -> Others
+    // Hierarchy: Grandparents -> Parents -> Couple & Siblings -> Brother's Family (Spouse & Child)
     const grandparents = members.filter(m => m.role === 'grandparent');
     const parents = members.filter(m => m.role === 'parent');
-    const others = members.filter(m => m.role !== 'parent' && m.role !== 'grandparent');
+    const siblingsAndSelf = members.filter(m => m.role === 'self' || m.role === 'sibling');
+    const extendedFamily = members.filter(m => m.role === 'spouse' || m.role === 'child');
 
     return (
       <div className="flex flex-col items-center w-full py-8 relative animate-fade-in">
@@ -515,17 +531,17 @@ export const FamilyTreeModal = ({ isOpen, onClose }: { isOpen: boolean, onClose:
         </div>
 
         {/* Connector Lines */}
-        {parents.length > 0 && others.length > 0 && (
+        {parents.length > 0 && siblingsAndSelf.length > 0 && (
           <div className="w-full h-12 relative -mt-4 mb-4 pointer-events-none">
              {/* Vertical Line from Parents */}
              <div className="absolute left-1/2 -translate-x-1/2 top-4 w-px h-8 bg-gold-400"></div>
           </div>
         )}
 
-        {/* Children Row */}
+        {/* Couple & Siblings Row */}
         <h4 className={`${fontClass} text-gold-600/50 text-xs uppercase tracking-[0.2em] mb-4`}>{t('coupleSiblings')}</h4>
         <div className="flex flex-wrap justify-center gap-6 relative z-10">
-           {others.map(o => (
+           {siblingsAndSelf.map(o => (
              <FamilyNode 
                 key={o.id} 
                 member={o} 
@@ -534,6 +550,24 @@ export const FamilyTreeModal = ({ isOpen, onClose }: { isOpen: boolean, onClose:
              />
            ))}
         </div>
+
+        {/* Brother's Family (Sister-in-law & Niece) */}
+        {extendedFamily.length > 0 && (
+            <>
+                <div className="w-px h-8 bg-gold-400/50 my-4"></div>
+                <h4 className={`${fontClass} text-gold-600/50 text-xs uppercase tracking-[0.2em] mb-4`}>{t('brotherFamily')}</h4>
+                <div className="flex flex-wrap justify-center gap-6 relative z-10">
+                    {extendedFamily.map(e => (
+                        <FamilyNode 
+                            key={e.id} 
+                            member={e} 
+                            onClick={setSelectedMember} 
+                            isSelected={selectedMember?.id === e.id} 
+                        />
+                    ))}
+                </div>
+            </>
+        )}
       </div>
     );
   };

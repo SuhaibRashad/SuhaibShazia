@@ -51,7 +51,7 @@ export interface FamilyMember {
   name: string;
   relation: string;
   side: 'groom' | 'bride';
-  role: 'parent' | 'sibling' | 'self' | 'grandparent';
+  role: 'parent' | 'sibling' | 'self' | 'grandparent' | 'spouse' | 'child';
   details: string;
   image?: string;
   initials: string;

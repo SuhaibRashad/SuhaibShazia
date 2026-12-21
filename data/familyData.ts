@@ -19,8 +19,10 @@ export const familyData: FamilyMember[] = [
   // Groom Self
   { id: 'g-self', name: 'Mohamed Suhaib', relation: 'Groom', side: 'groom', role: 'self', details: 'The man of the hour.', initials: 'MS' },
   
-  // Groom Siblings
-  { id: 'g-sib1', name: 'Qubaib R', relation: 'Brother of Groom', side: 'groom', role: 'sibling', details: 'Always there to support.', initials: 'QR' },
+  // Groom Siblings & Family
+  { id: 'g-sib1', name: 'Qubaib R', relation: 'Brother of Groom', side: 'groom', role: 'sibling', details: 'Married to Anjummunissa, blessed with baby girl Ayzal. Always there to support.', initials: 'QR' },
+  { id: 'g-sib1-spouse', name: 'Anjummunissa', relation: 'Sister-in-law', side: 'groom', role: 'spouse', details: 'Wife of Qubaib R and loving mother of baby Ayzal.', initials: 'AN' },
+  { id: 'g-sib1-child', name: 'Ayzal', relation: 'Niece', side: 'groom', role: 'child', details: 'Our adorable baby girl, daughter of Qubaib & Anjummunissa.', initials: 'AZ' },
   { id: 'g-sib2', name: 'Imran Md R', relation: 'Brother of Groom', side: 'groom', role: 'sibling', details: 'Entertainer & Joy', initials: 'MIR' },
   
   // --- BRIDE SIDE ---

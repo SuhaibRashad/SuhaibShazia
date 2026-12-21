@@ -199,7 +199,7 @@ const WelcomeModal: React.FC = () => {
                     <div className="w-24 h-px bg-gold-400/30 mb-4"></div>
                     <p className={`${fontClass} text-[10px] md:text-xs uppercase tracking-[0.3em] text-gold-600 mb-2`}>{t('withLove')}</p>
                     <span className="font-heading text-lg md:text-3xl text-deepGreen-900 tracking-wider">RSQSI Family</span>
-                    <span className="text-deepGreen-700/60 text-[10px] mt-2 font-mono uppercase tracking-widest">Rashad | Shabnam | Qubaib | Suhaib | Imran</span>
+                    <span className="text-deepGreen-700/60 text-[10px] mt-2 font-mono uppercase tracking-widest text-center leading-relaxed px-2">Rashad | Shabnam | Qubaib | Anjummunissa | Ayzal | Suhaib | Imran</span>
                 </div>
             </div>
         )}

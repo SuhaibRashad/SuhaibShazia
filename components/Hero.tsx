@@ -81,6 +81,10 @@ const Hero: React.FC = () => {
                     {t('markPresence')}
                 </button>
             </div>
+
+            <p className="mt-8 text-[10px] md:text-xs font-mono uppercase tracking-[0.18em] text-gold-200/65 text-center max-w-2xl leading-relaxed px-2">
+                RSQSI Family — Rashad · Shabnam · Qubaib &amp; Anjummunissa · Baby Ayzal · Suhaib · Imran
+            </p>
         </div>
 
       </div>

@@ -66,7 +66,7 @@ GROOM'S FAMILY (Mohamed Suhaib):
 - Parents: Mr. Azeezur Rashad (Late) & Mrs. Shabnam Banu (Late)
 - Paternal Grandparents: Janab Abdul Shukoor (Late) & Mrs. Khairunnisa (Late)
 - Maternal Grandparents: Janab Mohamed Ghouse (Late) & Mrs. Zeharabee (Late)
-- Brothers: Qubaib R & Imran Md R
+- Brothers: Qubaib R (married to Anjummunissa; daughter: baby girl Ayzal) & Imran Md R
 
 BRIDE'S FAMILY (Shazia Sulthana):
 - Parents: Mr. Abdullah & Mrs. Siddiqa
